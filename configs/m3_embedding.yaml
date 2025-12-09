@@ -1,0 +1,73 @@
+# experiments:
+#   - name: m3e_base
+#     model:
+#       type: sentence-embedding
+#       model_name: moka-ai/m3e-base
+#       loader: sentence-transformers
+#       device: auto
+#       batch_size: 64
+#       query_batch_size: 32
+#       document_prompt: "{text}"
+#       query_prompt: "{text}"
+#       normalize_embeddings: true
+#     vector_store:
+#       url: http://localhost:8080
+#       collection_name: M3EBase
+#       vectorizer: none
+#       batch_size: 64
+#     data:
+#       translation_memories_path: data/tmx/train
+#       test_data_path: data/tmx/test
+#       output: outputs/m3e
+#       source_language: EN-GB
+#       target_language: ES-ES
+#       max_test_units: 1000000
+#     matching_mode: standard
+#     seeds:
+#       - 11
+#       # - 42
+#       # - 123
+#     retrieval:
+#       top_k: 20
+
+#     telemetry:
+#       sampling_interval_seconds: 10
+#       country_code: ESP
+#       region: valencia
+#       include_cpu_metrics: false
+#       include_gpu_metrics: true       # keep what you need
+#       include_emissions: false
+
+#   # - name: m3e_base_rerank
+#   #   model:
+#   #     type: sentence-embedding
+#   #     model_name: moka-ai/m3e-base
+#   #     loader: sentence-transformers
+#   #     device: auto
+#   #     batch_size: 64
+#   #     query_batch_size: 8
+#   #     document_prompt: "{text}"
+#   #     query_prompt: "{text}"
+#   #     normalize_embeddings: true
+#   #   vector_store:
+#   #     url: http://localhost:8080
+#   #     collection_name: M3EBase
+#   #     vectorizer: none
+#   #     batch_size: 64
+#   #   data:
+#   #     translation_memories_path: data/tmx/train
+#   #     test_data_path: data/tmx/test
+#   #     output: outputs/m3e_rerank
+#   #     source_language: EN-GB
+#   #     target_language: ES-ES
+#   #     max_test_units: 1000000
+#   #   matching_mode: standard
+#   #   seeds:
+#   #     - 7
+#   #   retrieval:
+#   #     top_k: 5
+#   #     candidate_pool_size: 60
+#   #     reranker:
+#   #       model_name: BAAI/bge-reranker-large
+#   #       batch_size: 8
+#   #       device: auto

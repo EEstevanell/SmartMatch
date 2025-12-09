@@ -211,3 +211,7 @@ __marimo__/
 condaenv.b9juj7_i.requirements.txt
 *.out
 *.err
+
+issues/
+evaluations/
+outputs/

@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  weaviate:
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --scheme
+      - http
+    image: cr.weaviate.io/semitechnologies/weaviate:1.34.0
+    restart: on-failure:0
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      CLUSTER_HOSTNAME: "node1"
+      DEFAULT_VECTORIZER_MODULE: "none"
+      ENABLE_MODULES: "none"
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    command: ["tm-retrieval-ui"]
+    depends_on:
+      - weaviate
+    environment:
+      UI_CONFIG: /app/configs/suite.yaml
+      WEAVIATE_URL: http://weaviate:8080
+      UI_FEEDBACK_PATH: /app/data/feedback/streamlit_rankings.jsonl
+      UI_PORT: 8501
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - hf_cache:/root/.cache/huggingface
+
+volumes:
+  weaviate_data:
+    driver: local
+  hf_cache:
+    driver: local

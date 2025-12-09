@@ -1,0 +1,32 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Base system dependencies (OpenJDK for Pensieve/Okapi, curl for health checks)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl openjdk-21-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependencies
+COPY pyproject.toml README.md /app/
+COPY tm_retrieval /app/tm_retrieval
+RUN pip install --no-cache-dir .[ui]
+
+# Runtime assets
+COPY configs /app/configs
+COPY data /app/data
+COPY outputs/pensieve /app/outputs/pensieve
+
+ENV UI_CONFIG=/app/configs/suite.yaml \
+    WEAVIATE_URL=http://weaviate:8080 \
+    UI_FEEDBACK_PATH=/app/data/feedback/streamlit_rankings.jsonl \
+    UI_PORT=8501 \
+    JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+
+EXPOSE 8501
+
+CMD ["tm-retrieval-ui"]

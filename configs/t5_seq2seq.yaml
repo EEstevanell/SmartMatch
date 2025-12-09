@@ -1,0 +1,73 @@
+# experiments:
+#   - name: t5_seq2seq_embeddings
+#     model:
+#       type: seq2seq
+#       model_name: google/flan-t5-base
+#       loader: huggingface
+#       device: auto
+#       batch_size: 32
+#       query_batch_size: 16
+#       document_prompt: "{text}"
+#       query_prompt: "{text}"
+#       normalize_embeddings: true
+#     vector_store:
+#       url: http://localhost:8080
+#       collection_name: T5Seq2SeqEmbeddings
+#       vectorizer: none
+#       batch_size: 32
+#     data:
+#       translation_memories_path: data/tmx/train
+#       test_data_path: data/tmx/test
+#       output: outputs/t5_seq2seq
+#       source_language: EN-GB
+#       target_language: ES-ES
+#       max_test_units: 1000000
+#     matching_mode: standard
+#     seeds:
+#       - 11
+#       # - 42
+#       # - 123
+#     retrieval:
+#       top_k: 20
+
+#     telemetry:
+#       sampling_interval_seconds: 10
+#       country_code: ESP
+#       region: valencia
+#       include_cpu_metrics: false
+#       include_gpu_metrics: true       # keep what you need
+#       include_emissions: false
+
+#   # - name: t5_seq2seq_embeddings_rerank
+#   #   model:
+#   #     type: seq2seq
+#   #     model_name: google/flan-t5-base
+#   #     loader: huggingface
+#   #     device: auto
+#   #     batch_size: 8
+#   #     query_batch_size: 2
+#   #     document_prompt: "{text}"
+#   #     query_prompt: "{text}"
+#   #     normalize_embeddings: true
+#   #   vector_store:
+#   #     url: http://localhost:8080
+#   #     collection_name: T5Seq2SeqEmbeddings
+#   #     vectorizer: none
+#   #     batch_size: 32
+#   #   data:
+#   #     translation_memories_path: data/tmx/train
+#   #     test_data_path: data/tmx/test
+#   #     output: outputs/t5_seq2seq_rerank
+#   #     source_language: EN-GB
+#   #     target_language: ES-ES
+#   #     max_test_units: 1000000
+#   #   matching_mode: standard
+#   #   seeds:
+#   #     - 7
+#   #   retrieval:
+#   #     top_k: 5
+#   #     candidate_pool_size: 60
+#   #     reranker:
+#   #       model_name: BAAI/bge-reranker-large
+#   #       batch_size: 8
+#   #       device: auto

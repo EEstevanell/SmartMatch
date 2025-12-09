@@ -1,0 +1,30 @@
+experiments:
+  - name: laser_embeddings
+    model:
+      type: sentence-embedding
+      model_name: laser
+      loader: laser
+      device: auto
+      document_prompt: "{text}"
+      query_prompt: "{text}"
+      normalize_embeddings: true
+    vector_store:
+      url: http://localhost:8080
+      collection_name: LaserEmbeddings
+      vectorizer: none
+      batch_size: 64
+    data:
+      translation_memories_path: data/tmx/train
+      test_data_path: data/tmx/test
+      output: outputs/laser
+      source_language: EN-GB
+      target_language: ES-ES
+      max_test_units: 1000000
+    matching_mode: standard
+    seeds:
+      - 11
+      # - 42
+      # - 123
+    retrieval:
+      top_k: 20
+

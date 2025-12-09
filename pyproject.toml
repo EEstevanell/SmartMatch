@@ -1,0 +1,72 @@
+[project]
+name = "tm-retrieval"
+version = "0.1.0"
+description = "SmartMatch: Translation Memory retrieval experimentation toolkit."
+authors = [{ name = "Ernesto Luis Estevanell Valladares", email = "ernesto.estevanell@ua.es" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.9,<1.0",
+    "PyYAML>=6.0",
+    "rapidfuzz>=3.0",
+    "scipy>=1.11",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.21",
+    "transformers>=4.35.0",
+    "huggingface-hub>=0.20.0",
+    "openai>=1.0.0",
+    "weaviate-client>=3.25.0,<4.0.0",
+    "sentence-transformers>=2.2.2",
+    "numpy>=1.24",
+    "psutil>=5.9",
+    "pynvml>=11.5.0",
+    "codecarbon>=2.3.5",
+    "pyRAPL>=0.2.3",
+    "pycountry>=23.12.11",
+    "jpype1>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "black>=23.12",
+    "isort>=5.12",
+    "ruff>=0.1.7",
+]
+metrics = [
+    "unbabel-comet>=2.2",
+    "bert-score>=0.3.13",
+    "sacrebleu>=2.4.0",
+    "nltk>=3.8.1",
+]
+ui = [
+    "streamlit>=1.32,<2.0",
+]
+
+[project.scripts]
+tm-retrieval = "tm_retrieval.cli:run"
+tm-retrieval-ui = "tm_retrieval.ui.launcher:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+target-version = ["py311"]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
