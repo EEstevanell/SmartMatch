@@ -154,6 +154,9 @@ venv.bak/
 # mkdocs documentation
 /site
 
+data/
+data/*
+
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -205,4 +208,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-README.md
+condaenv.b9juj7_i.requirements.txt
+*.out
+*.err
